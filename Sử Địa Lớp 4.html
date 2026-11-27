@@ -1,0 +1,341 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Sử Địa Lớp 4</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600&display=swap">
+<style>
+/* Layout: một cột giữa trang, giống tờ bản đồ gấp: đầu trang, thẻ chủ đề, rồi từng màn ôn và làm bài. */
+:root {
+  --bg: #eef5f4;
+  --surface: #ffffff;
+  --fg: #12313a;
+  --muted: #4f6d75;
+  --line: #c9dcdf;
+  --accent: #0b6e8a;
+  --on-accent: #ffffff;
+  --sun: #f2b630;
+  --ok: #1d7a45;
+  --ok-bg: #e2f4e9;
+  --bad: #b8322b;
+  --bad-bg: #fbe8e6;
+  --contour: #d9e8e8;
+  --t1: #0b6e8a; --t2: #3b8a3e; --t3: #b9791a; --t4: #7a56a8; --t5: #b2492f; --t6: #1b7f7a;
+  --font-display: "Baloo 2", "Be Vietnam Pro", system-ui, sans-serif;
+  --font-body: "Be Vietnam Pro", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1c21; --surface: #16282e; --fg: #e5f0f1; --muted: #9bb7bd; --line: #2b444b;
+    --accent: #55bfdc; --on-accent: #08262e; --sun: #f2c24f;
+    --ok: #6fd39a; --ok-bg: #173b29; --bad: #ff8f86; --bad-bg: #44211f; --contour: #15272d;
+    --t1: #55bfdc; --t2: #7fcf82; --t3: #e6b05a; --t4: #b99be0; --t5: #ee8d73; --t6: #66cdc7;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1c21; --surface: #16282e; --fg: #e5f0f1; --muted: #9bb7bd; --line: #2b444b;
+  --accent: #55bfdc; --on-accent: #08262e; --sun: #f2c24f;
+  --ok: #6fd39a; --ok-bg: #173b29; --bad: #ff8f86; --bad-bg: #44211f; --contour: #15272d;
+  --t1: #55bfdc; --t2: #7fcf82; --t3: #e6b05a; --t4: #b99be0; --t5: #ee8d73; --t6: #66cdc7;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  background-image: repeating-radial-gradient(circle at 90% -10%, transparent 0 34px, var(--contour) 34px 36px);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 17px;
+  line-height: 1.55;
+  padding-block: 20px 48px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 760px; margin: 0 auto; display: grid; gap: 20px; min-width: 0; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.15; margin: 0; text-wrap: balance; }
+h1 { font-size: clamp(2rem, 7vw, 2.9rem); font-weight: 800; }
+h2 { font-size: 1.6rem; font-weight: 700; }
+h3 { font-size: 1.2rem; font-weight: 700; }
+p { margin: 0; }
+.eyebrow { font-size: .8rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 600; }
+.head { display: grid; gap: 8px; padding-top: 6px; }
+.head p { color: var(--muted); max-width: 52ch; }
+.grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.topic {
+  all: unset; box-sizing: border-box; cursor: pointer; display: grid; gap: 6px;
+  background: var(--surface); border: 2px solid var(--line); border-radius: 14px;
+  padding: 16px; border-left: 8px solid var(--c); min-width: 0;
+}
+.topic:hover { border-color: var(--c); }
+.topic:focus-visible, button:focus-visible { outline: 3px solid var(--sun); outline-offset: 2px; }
+.topic .region { font-size: .78rem; letter-spacing: .06em; text-transform: uppercase; font-weight: 600; color: var(--c); }
+.topic .best { font-size: .9rem; color: var(--muted); }
+.panel { background: var(--surface); border: 2px solid var(--line); border-radius: 14px; padding: 20px; display: grid; gap: 14px; min-width: 0; }
+.back { all: unset; cursor: pointer; color: var(--accent); font-weight: 600; width: fit-content; }
+.back:hover { text-decoration: underline; }
+ul.facts { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; }
+.btn {
+  all: unset; box-sizing: border-box; cursor: pointer; background: var(--accent); color: var(--on-accent);
+  font-weight: 600; padding: 12px 20px; border-radius: 12px; text-align: center; width: fit-content;
+}
+.btn:hover { filter: brightness(1.08); }
+.btn.alt { background: transparent; color: var(--accent); border: 2px solid var(--accent); padding: 10px 18px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; }
+.bar { height: 10px; background: var(--line); border-radius: 99px; overflow: hidden; }
+.bar > i { display: block; height: 100%; background: var(--c, var(--accent)); width: 0; transition: width .25s; }
+@media (prefers-reduced-motion: reduce) { .bar > i { transition: none; } }
+.qmeta { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: .9rem; font-weight: 600; }
+.q { font-family: var(--font-display); font-size: 1.35rem; font-weight: 600; line-height: 1.3; }
+.opts { display: grid; gap: 10px; }
+.opt {
+  all: unset; box-sizing: border-box; cursor: pointer; display: flex; gap: 12px; align-items: flex-start;
+  border: 2px solid var(--line); border-radius: 12px; padding: 12px 14px; background: var(--bg);
+}
+.opt b { flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--line); display: grid; place-items: center; font-size: .85rem; color: var(--fg); }
+.opt:hover:not([disabled]) { border-color: var(--accent); }
+.opt[disabled] { cursor: default; }
+.opt.right { border-color: var(--ok); background: var(--ok-bg); }
+.opt.right b { background: var(--ok); color: var(--bg); }
+.opt.wrong { border-color: var(--bad); background: var(--bad-bg); }
+.opt.wrong b { background: var(--bad); color: var(--bg); }
+.fb { border-radius: 12px; padding: 14px 16px; display: grid; gap: 6px; }
+.fb.ok { background: var(--ok-bg); border: 2px solid var(--ok); }
+.fb.no { background: var(--bad-bg); border: 2px solid var(--bad); }
+.fb strong { font-family: var(--font-display); font-size: 1.15rem; }
+.score { font-family: var(--font-display); font-size: 3rem; font-weight: 800; color: var(--accent); line-height: 1; }
+.review { display: grid; gap: 12px; }
+.review .item { border-left: 6px solid var(--bad); background: var(--bad-bg); border-radius: 10px; padding: 12px 14px; display: grid; gap: 4px; }
+.note { font-size: .85rem; color: var(--muted); }
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const TOPICS = [
+  { id: "t1", c: "var(--t1)", region: "Mở đầu", name: "Bản đồ và địa phương em",
+    facts: [
+      "Bản đồ là hình vẽ thu nhỏ một khu vực trên mặt phẳng, cho biết vị trí và hình dạng của các đối tượng địa lí.",
+      "Muốn hiểu các kí hiệu, em nhìn vào bảng chú giải.",
+      "Quy ước phương hướng: trên là Bắc, dưới là Nam, bên phải là Đông, bên trái là Tây.",
+      "Tỉ lệ bản đồ cho biết khoảng cách thực tế đã được thu nhỏ bao nhiêu lần.",
+      "Tìm hiểu lịch sử địa phương bằng cách tham quan di tích, bảo tàng, hỏi người lớn tuổi và đọc tư liệu."
+    ],
+    qs: [
+      { q: "Bản đồ cho em biết điều gì?", o: ["Vị trí và hình dạng của các đối tượng địa lí, được vẽ thu nhỏ", "Giá cả hàng hóa ở chợ", "Lịch học trong tuần", "Tên các bạn trong lớp"], e: "Bản đồ là hình vẽ thu nhỏ một khu vực lên mặt phẳng, giúp em biết vị trí và hình dạng của núi, sông, thành phố và các đối tượng khác." },
+      { q: "Để hiểu các kí hiệu trên bản đồ, em cần xem phần nào?", o: ["Bảng chú giải", "Tên người vẽ", "Số trang", "Màu của bìa sách"], e: "Bảng chú giải giải thích từng kí hiệu và màu sắc dùng trên bản đồ, ví dụ kí hiệu nào là sông, kí hiệu nào là thành phố." },
+      { q: "Trên bản đồ thông thường, phía trên chỉ hướng nào?", o: ["Bắc", "Nam", "Đông", "Tây"], e: "Theo quy ước, phía trên bản đồ là hướng Bắc, phía dưới là Nam, bên phải là Đông và bên trái là Tây." },
+      { q: "Trên bản đồ thông thường, bên phải chỉ hướng nào?", o: ["Đông", "Tây", "Bắc", "Nam"], e: "Bên phải bản đồ là hướng Đông, bên trái là hướng Tây. Em nhớ: trên Bắc, dưới Nam, phải Đông, trái Tây." },
+      { q: "Tỉ lệ bản đồ cho biết điều gì?", o: ["Khoảng cách trên thực tế đã được thu nhỏ bao nhiêu lần", "Số dân của khu vực", "Độ tuổi của bản đồ", "Số con sông trên bản đồ"], e: "Tỉ lệ cho biết mỗi đoạn trên bản đồ ứng với khoảng cách bao nhiêu ngoài thực tế, nhờ đó em tính được khoảng cách thật." },
+      { q: "Cách nào giúp em tìm hiểu lịch sử địa phương tốt nhất?", o: ["Tham quan di tích, bảo tàng và hỏi người lớn tuổi", "Tự đoán theo suy nghĩ của mình", "Chỉ xem tranh vẽ tưởng tượng", "Không cần tìm hiểu"], e: "Di tích, hiện vật, bảo tàng và lời kể của nhân chứng là những nguồn đáng tin cậy để biết về lịch sử nơi em sống." }
+    ] },
+  { id: "t2", c: "var(--t2)", region: "Bắc Bộ", name: "Trung du và miền núi Bắc Bộ",
+    facts: [
+      "Vùng có nhiều núi cao và đồi. Phan-xi-păng (Fansipan) cao 3143 m, thuộc dãy Hoàng Liên Sơn, là đỉnh núi cao nhất Việt Nam.",
+      "Người dân làm ruộng bậc thang trên sườn núi dốc để trồng lúa. Vùng đồi trồng chè và cây ăn quả.",
+      "Nhiều dân tộc cùng sinh sống: Tày, Thái, Mường, Dao, Mông...",
+      "Đền Hùng ở Phú Thọ thờ các vua Hùng. Giỗ Tổ Hùng Vương là ngày 10 tháng 3 âm lịch.",
+      "Các vua Hùng dựng nên nhà nước đầu tiên của người Việt là Văn Lang."
+    ],
+    qs: [
+      { q: "Đỉnh núi nào cao nhất Việt Nam?", o: ["Phan-xi-păng", "Bạch Mã", "Tam Đảo", "Ngọc Linh"], e: "Phan-xi-păng cao 3143 m, thuộc dãy Hoàng Liên Sơn nên được gọi là “nóc nhà” của Việt Nam. Các núi còn lại thấp hơn nhiều." },
+      { q: "Người dân miền núi làm ruộng bậc thang để làm gì?", o: ["Trồng lúa trên sườn núi dốc", "Nuôi cá biển", "Làm muối", "Xây nhà cao tầng"], e: "Sườn núi dốc không giữ được nước và đất, nên người dân chia thành từng bậc để giữ nước và trồng lúa." },
+      { q: "Đền Hùng thuộc tỉnh nào?", o: ["Phú Thọ", "Thanh Hóa", "Lào Cai", "Quảng Ninh"], e: "Đền Hùng nằm ở Phú Thọ, nơi thờ các vua Hùng đã có công dựng nước." },
+      { q: "Giỗ Tổ Hùng Vương được tổ chức vào ngày nào?", o: ["10 tháng 3 âm lịch", "15 tháng 1 âm lịch", "5 tháng 5 âm lịch", "1 tháng 1 dương lịch"], e: "Mỗi năm vào ngày 10 tháng 3 âm lịch, nhân dân cả nước hướng về Đền Hùng để tưởng nhớ công ơn các vua Hùng." },
+      { q: "Nhà nước đầu tiên do các vua Hùng dựng nên có tên là gì?", o: ["Văn Lang", "Âu Lạc", "Đại Việt", "Vạn Xuân"], e: "Các vua Hùng dựng nước Văn Lang. Âu Lạc, Vạn Xuân và Đại Việt là tên các nhà nước ra đời sau đó." },
+      { q: "Dân tộc nào sinh sống chủ yếu ở vùng núi phía Bắc?", o: ["Tày", "Ê-đê", "Chăm", "Khơ-me"], e: "Người Tày sống nhiều ở miền núi Bắc Bộ. Ê-đê ở Tây Nguyên, Chăm ở duyên hải miền Trung, Khơ-me ở Nam Bộ." },
+      { q: "Cây nào được trồng nhiều ở vùng đồi trung du?", o: ["Chè", "Dừa", "Cà phê", "Cao su"], e: "Vùng đồi trung du có khí hậu mát và đất phù hợp để trồng chè. Dừa thường trồng ở Nam Bộ, cà phê ở Tây Nguyên." }
+    ] },
+  { id: "t3", c: "var(--t3)", region: "Bắc Bộ", name: "Đồng bằng Bắc Bộ",
+    facts: [
+      "Đồng bằng Bắc Bộ do phù sa sông Hồng bồi đắp, rộng và bằng phẳng, trồng nhiều lúa.",
+      "Người dân đắp đê dọc sông để ngăn nước lũ.",
+      "Năm 1010, vua Lý Thái Tổ dời đô từ Hoa Lư ra Thăng Long (nay là Hà Nội).",
+      "Văn Miếu – Quốc Tử Giám có Quốc Tử Giám là trường đại học đầu tiên của nước ta.",
+      "Năm 938, Ngô Quyền đánh bại quân Nam Hán trên sông Bạch Đằng bằng cách cắm cọc gỗ nhọn dưới lòng sông.",
+      "Dân ca quan họ (Bắc Ninh) và múa rối nước là nét văn hóa nổi tiếng."
+    ],
+    qs: [
+      { q: "Đồng bằng Bắc Bộ được bồi đắp chủ yếu bởi sông nào?", o: ["Sông Hồng", "Sông Cửu Long", "Sông Hương", "Sông Đồng Nai"], e: "Sông Hồng mang phù sa bồi đắp nên đồng bằng Bắc Bộ. Sông Cửu Long bồi đắp đồng bằng ở Nam Bộ." },
+      { q: "Người dân đồng bằng Bắc Bộ đắp đê để làm gì?", o: ["Ngăn nước lũ", "Làm đường đi bộ", "Nuôi cá biển", "Trồng cà phê"], e: "Mùa mưa nước sông dâng cao, đê giúp bảo vệ ruộng đồng và nhà cửa khỏi bị ngập." },
+      { q: "Vua Lý Thái Tổ dời đô ra Thăng Long vào năm nào?", o: ["Năm 1010", "Năm 938", "Năm 1070", "Năm 1945"], e: "Năm 1010 vua Lý Thái Tổ dời đô từ Hoa Lư ra Thăng Long. Năm 938 là chiến thắng Bạch Đằng, năm 1070 là năm xây Văn Miếu." },
+      { q: "Quốc Tử Giám là gì?", o: ["Trường đại học đầu tiên của nước ta", "Một ngôi chùa cổ", "Một con sông lớn", "Một chợ nổi"], e: "Quốc Tử Giám là nơi học tập của các học trò giỏi thời xưa, được coi là trường đại học đầu tiên của nước ta, nằm trong khu Văn Miếu – Quốc Tử Giám ở Hà Nội." },
+      { q: "Ngô Quyền đã dùng cách nào để đánh thắng quân Nam Hán trên sông Bạch Đằng?", o: ["Cắm cọc gỗ nhọn dưới lòng sông, chờ nước triều xuống", "Xây thành đá cao", "Đào hầm dưới đất", "Đốt cháy cánh rừng"], e: "Ngô Quyền cho cắm cọc gỗ nhọn ở lòng sông. Khi nước triều rút, thuyền giặc mắc cọc nên bị đánh tan. Đó là chiến thắng năm 938." },
+      { q: "Dân ca quan họ là nét văn hóa nổi tiếng của vùng nào?", o: ["Bắc Ninh", "Cà Mau", "Kon Tum", "Quảng Bình"], e: "Quan họ là loại dân ca nổi tiếng của Bắc Ninh, thuộc đồng bằng Bắc Bộ, thường được hát đối đáp giữa nam và nữ." },
+      { q: "Múa rối nước được biểu diễn ở đâu?", o: ["Trên mặt nước", "Trên sân khấu cao", "Trên đỉnh núi", "Dưới lòng đất"], e: "Múa rối nước là nghệ thuật dân gian của đồng bằng Bắc Bộ. Các con rối được điều khiển để “múa” trên mặt nước ao, hồ." }
+    ] },
+  { id: "t4", c: "var(--t4)", region: "Miền Trung", name: "Duyên hải miền Trung",
+    facts: [
+      "Đồng bằng ven biển nhỏ hẹp, bị núi đâm ngang ra biển chia cắt.",
+      "Người dân đánh bắt hải sản, nuôi trồng thủy sản và làm muối.",
+      "Thường có bão và lũ lụt.",
+      "Cố đô Huế là kinh đô của nhà Nguyễn, được UNESCO công nhận là Di sản văn hóa thế giới.",
+      "Phố cổ Hội An nổi tiếng với nhà cổ và đèn lồng. Thánh địa Mỹ Sơn là di tích của người Chăm.",
+      "Vườn quốc gia Phong Nha – Kẻ Bàng ở Quảng Bình có nhiều hang động đá vôi."
+    ],
+    qs: [
+      { q: "Đồng bằng duyên hải miền Trung có đặc điểm gì?", o: ["Nhỏ hẹp, nằm ven biển", "Rộng lớn nhất cả nước", "Nằm trên đỉnh núi cao", "Không có biển"], e: "Núi lan sát ra biển nên các đồng bằng ở miền Trung nhỏ hẹp và bị chia cắt." },
+      { q: "Cố đô Huế từng là kinh đô của triều đại nào?", o: ["Nhà Nguyễn", "Nhà Lý", "Nhà Trần", "Nhà Ngô"], e: "Huế là kinh đô của nhà Nguyễn, triều đại phong kiến cuối cùng của nước ta. Nhà Lý đóng đô ở Thăng Long." },
+      { q: "Phố cổ Hội An nổi tiếng nhờ điều gì?", o: ["Những ngôi nhà cổ và đèn lồng, là di sản văn hóa thế giới", "Núi cao quanh năm có tuyết", "Những cánh đồng cà phê rộng", "Chợ nổi trên sông"], e: "Hội An còn giữ nhiều nhà cổ và nổi tiếng với đèn lồng, được UNESCO công nhận là Di sản văn hóa thế giới. Chợ nổi là nét riêng của Nam Bộ." },
+      { q: "Thánh địa Mỹ Sơn là di tích của dân tộc nào?", o: ["Người Chăm", "Người Mông", "Người Ba Na", "Người Tày"], e: "Mỹ Sơn là quần thể đền tháp của vương quốc Chăm-pa do người Chăm xây dựng." },
+      { q: "Nghề nào phổ biến ở vùng ven biển miền Trung?", o: ["Đánh bắt hải sản và làm muối", "Làm ruộng bậc thang", "Trồng chè", "Khai thác cồng chiêng"], e: "Vùng ven biển có điều kiện thuận lợi để đánh bắt, nuôi trồng thủy sản và làm muối. Ruộng bậc thang và trồng chè ở vùng núi phía Bắc." },
+      { q: "Thiên tai nào thường xảy ra ở miền Trung?", o: ["Bão và lũ lụt", "Tuyết rơi dày", "Núi lửa", "Sa mạc hóa"], e: "Miền Trung nằm sát biển và có địa hình hẹp, dốc nên thường chịu bão và lũ lụt vào mùa mưa." },
+      { q: "Phong Nha – Kẻ Bàng nổi tiếng với điều gì?", o: ["Hang động đá vôi", "Chợ nổi", "Đền thờ vua Hùng", "Cánh đồng lúa bậc thang"], e: "Phong Nha – Kẻ Bàng ở Quảng Bình có hệ thống hang động đá vôi đẹp và là Di sản thiên nhiên thế giới." }
+    ] },
+  { id: "t5", c: "var(--t5)", region: "Tây Nguyên", name: "Tây Nguyên",
+    facts: [
+      "Tây Nguyên gồm các cao nguyên xếp tầng, có đất đỏ ba-dan màu mỡ.",
+      "Trồng nhiều cà phê (nổi tiếng ở Đắk Lắk), hồ tiêu, cao su.",
+      "Có hai mùa rõ rệt: mùa mưa và mùa khô.",
+      "Các dân tộc như Ba Na, Ê-đê, Gia-rai, Xơ-đăng cùng sinh sống.",
+      "Không gian văn hóa cồng chiêng Tây Nguyên được UNESCO ghi danh.",
+      "Nhà rông là nơi sinh hoạt chung của buôn làng. Sông dốc nên xây được nhiều nhà máy thủy điện."
+    ],
+    qs: [
+      { q: "Đất đỏ ba-dan ở Tây Nguyên thích hợp trồng cây nào?", o: ["Cà phê", "Lúa nước ở ruộng bậc thang", "Dừa", "Chè ở vùng đồi Bắc Bộ"], e: "Đất ba-dan màu mỡ rất hợp với cây công nghiệp như cà phê, hồ tiêu, cao su." },
+      { q: "Tỉnh nào ở Tây Nguyên nổi tiếng nhất về cà phê?", o: ["Đắk Lắk", "Phú Thọ", "Cần Thơ", "Bắc Ninh"], e: "Đắk Lắk với Buôn Ma Thuột là vùng trồng cà phê lớn nhất cả nước." },
+      { q: "Tây Nguyên có mấy mùa rõ rệt?", o: ["Hai mùa: mưa và khô", "Bốn mùa như miền Bắc", "Một mùa lạnh quanh năm", "Ba mùa"], e: "Tây Nguyên có mùa mưa và mùa khô rõ rệt. Miền Bắc mới có bốn mùa xuân, hạ, thu, đông." },
+      { q: "Cồng chiêng Tây Nguyên được tổ chức nào ghi danh?", o: ["UNESCO", "Nhà trường", "Bảo tàng Hà Nội", "Một công ty du lịch"], e: "UNESCO ghi danh không gian văn hóa cồng chiêng Tây Nguyên là di sản văn hóa phi vật thể, cần được gìn giữ." },
+      { q: "Nhà rông ở Tây Nguyên dùng để làm gì?", o: ["Nơi sinh hoạt chung và tổ chức lễ hội của buôn làng", "Nơi bán hàng ở chợ nổi", "Nơi làm muối", "Nơi đỗ tàu thuyền"], e: "Nhà rông là ngôi nhà chung của buôn làng, nơi họp bàn việc làng và tổ chức lễ hội." },
+      { q: "Dân tộc nào sinh sống ở Tây Nguyên?", o: ["Ba Na", "Tày", "Mường", "Dao"], e: "Ba Na là một trong những dân tộc sống lâu đời ở Tây Nguyên. Tày, Mường và Dao sống chủ yếu ở miền núi phía Bắc." },
+      { q: "Sông ở Tây Nguyên có độ dốc lớn nên thuận lợi để xây gì?", o: ["Nhà máy thủy điện", "Chợ nổi", "Đê biển", "Ruộng muối"], e: "Nước chảy mạnh từ cao nguyên xuống giúp chạy tua-bin, nên Tây Nguyên có nhiều nhà máy thủy điện." }
+    ] },
+  { id: "t6", c: "var(--t6)", region: "Nam Bộ", name: "Nam Bộ",
+    facts: [
+      "Đồng bằng sông Cửu Long rộng, thấp và bằng phẳng, có nhiều sông, kênh rạch.",
+      "Nam Bộ là vựa lúa lớn nhất cả nước, còn có nhiều trái cây và thủy sản.",
+      "Chợ nổi (như chợ nổi Cái Răng ở Cần Thơ) mua bán ngay trên sông bằng xuồng, ghe.",
+      "Đờn ca tài tử là loại hình nghệ thuật dân gian đặc sắc của Nam Bộ.",
+      "Thành phố Hồ Chí Minh là thành phố đông dân nhất cả nước.",
+      "Khí hậu nóng quanh năm, có hai mùa là mưa và khô."
+    ],
+    qs: [
+      { q: "Con sông lớn tạo nên đồng bằng ở Nam Bộ có tên là gì?", o: ["Sông Cửu Long", "Sông Hồng", "Sông Đà", "Sông Hương"], e: "Sông Mê Công chảy vào nước ta gọi là sông Cửu Long, bồi đắp nên đồng bằng sông Cửu Long." },
+      { q: "Nam Bộ nổi tiếng là vùng nào của cả nước?", o: ["Vựa lúa lớn nhất", "Vùng núi cao nhất", "Vùng có nhiều tuyết nhất", "Vùng không có sông"], e: "Đồng bằng sông Cửu Long rộng, phù sa màu mỡ nên là vựa lúa lớn nhất cả nước." },
+      { q: "Chợ nổi Cái Răng họp ở đâu?", o: ["Trên sông ở Cần Thơ", "Trên đỉnh núi", "Trên cao nguyên", "Trong hang động"], e: "Người dân mua bán trên xuồng, ghe giữa sông vì vùng có nhiều sông, kênh rạch." },
+      { q: "Đờn ca tài tử là loại hình nghệ thuật của vùng nào?", o: ["Nam Bộ", "Tây Nguyên", "Trung du Bắc Bộ", "Duyên hải miền Trung"], e: "Đờn ca tài tử là nét văn hóa đặc sắc của người dân Nam Bộ, gắn với đàn và lời ca mộc mạc." },
+      { q: "Thành phố đông dân nhất cả nước là thành phố nào?", o: ["Thành phố Hồ Chí Minh", "Huế", "Cần Thơ", "Đà Lạt"], e: "Thành phố Hồ Chí Minh ở Nam Bộ là thành phố lớn, đông dân nhất và là trung tâm kinh tế lớn của cả nước." },
+      { q: "Vì sao người dân Nam Bộ đi lại nhiều bằng xuồng, ghe?", o: ["Vì có nhiều sông, kênh rạch", "Vì không có đường nào", "Vì toàn núi đá", "Vì trời luôn có tuyết"], e: "Mạng lưới sông, kênh rạch chằng chịt khiến việc đi lại và chuyên chở bằng đường thủy rất thuận tiện." },
+      { q: "Khí hậu Nam Bộ có đặc điểm gì?", o: ["Nóng quanh năm, có mùa mưa và mùa khô", "Lạnh quanh năm", "Có mùa đông rét đậm", "Khô hạn như sa mạc"], e: "Nam Bộ nằm gần xích đạo nên nóng quanh năm, chỉ chia thành mùa mưa và mùa khô." }
+    ] }
+];
+
+const app = document.getElementById("app");
+const KEY = "sd4-best";
+let best = {};
+try { best = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (e) { best = {}; }
+function saveBest(id, s, n) {
+  const cur = best[id];
+  if (!cur || s / n > cur.s / cur.n) best[id] = { s, n };
+  try { localStorage.setItem(KEY, JSON.stringify(best)); } catch (e) {}
+}
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+const L = ["A", "B", "C", "D"];
+let run = null;
+
+function home() {
+  run = null;
+  app.innerHTML = `
+    <header class="head">
+      <span class="eyebrow">Lớp 4 · Lịch sử và Địa lí</span>
+      <h1>Sử Địa Lớp 4</h1>
+      <p>Ôn tập theo các chủ đề trong sách Lịch sử và Địa lí 4 (Kết nối tri thức với cuộc sống). Chọn một chủ đề, đọc phần cần nhớ rồi làm bài. Khi làm sai, em sẽ được giải thích ngay.</p>
+    </header>
+    <div class="grid">${TOPICS.map((t, i) => `
+      <button class="topic" style="--c:${t.c}" data-i="${i}">
+        <span class="region">${t.region}</span>
+        <h3>${t.name}</h3>
+        <span class="best">${best[t.id] ? `Điểm cao nhất: ${best[t.id].s}/${best[t.id].n}` : `${t.qs.length} câu hỏi`}</span>
+      </button>`).join("")}
+    </div>
+    <p class="note">Trang ôn tập do Claude soạn để luyện thêm tại nhà. Nếu có chỗ khác với bài học trên lớp hoặc sách giáo khoa, em hãy hỏi thầy cô và theo sách nhé.</p>`;
+  app.querySelectorAll(".topic").forEach(b => b.onclick = () => topic(+b.dataset.i));
+  window.scrollTo(0, 0);
+}
+
+function topic(i) {
+  const t = TOPICS[i];
+  app.innerHTML = `
+    <button class="back" id="back">← Về danh sách chủ đề</button>
+    <section class="panel" style="border-top:8px solid ${t.c}">
+      <span class="eyebrow">${t.region}</span>
+      <h2>${t.name}</h2>
+      <h3>Cần nhớ</h3>
+      <ul class="facts">${t.facts.map(f => `<li>${f}</li>`).join("")}</ul>
+      <div class="row"><button class="btn" id="go">Làm bài (${t.qs.length} câu)</button></div>
+    </section>`;
+  document.getElementById("back").onclick = home;
+  document.getElementById("go").onclick = () => start(i, t.qs);
+  window.scrollTo(0, 0);
+}
+
+function start(i, qs) {
+  run = { i, list: shuffle(qs).map(q => {
+      const opts = shuffle(q.o.map((text, k) => ({ text, ok: k === 0 })));
+      return { q: q.q, e: q.e, opts };
+    }), n: 0, score: 0, wrong: [], done: false };
+  question();
+}
+
+function question() {
+  const t = TOPICS[run.i], cur = run.list[run.n], total = run.list.length;
+  app.innerHTML = `
+    <button class="back" id="back">← Thoát bài làm</button>
+    <section class="panel" style="--c:${t.c}">
+      <div class="qmeta"><span>${t.name}</span><span>Câu ${run.n + 1}/${total}</span></div>
+      <div class="bar"><i style="width:${(run.n / total) * 100}%"></i></div>
+      <p class="q">${cur.q}</p>
+      <div class="opts">${cur.opts.map((o, k) => `<button class="opt" data-k="${k}"><b>${L[k]}</b><span>${o.text}</span></button>`).join("")}</div>
+      <div id="fb" aria-live="polite"></div>
+    </section>`;
+  document.getElementById("back").onclick = () => topic(run.i);
+  app.querySelectorAll(".opt").forEach(b => b.onclick = () => answer(+b.dataset.k));
+  window.scrollTo(0, 0);
+}
+
+function answer(k) {
+  const cur = run.list[run.n];
+  const btns = [...app.querySelectorAll(".opt")];
+  btns.forEach((b, idx) => { b.disabled = true; if (cur.opts[idx].ok) b.classList.add("right"); });
+  const good = cur.opts[k].ok;
+  const rightText = cur.opts.find(o => o.ok).text;
+  if (good) run.score++; else { btns[k].classList.add("wrong"); run.wrong.push({ q: cur.q, right: rightText, e: cur.e }); }
+  const last = run.n === run.list.length - 1;
+  document.getElementById("fb").innerHTML = `
+    <div class="fb ${good ? "ok" : "no"}">
+      <strong>${good ? "Đúng rồi!" : "Chưa đúng. Cùng xem lại nhé."}</strong>
+      ${good ? "" : `<p>Đáp án đúng: <b>${rightText}</b></p>`}
+      <p>${cur.e}</p>
+    </div>
+    <div class="row" style="margin-top:12px"><button class="btn" id="next">${last ? "Xem kết quả" : "Câu tiếp theo"}</button></div>`;
+  const nb = document.getElementById("next");
+  nb.onclick = () => { if (last) result(); else { run.n++; question(); } };
+  nb.focus();
+}
+
+function result() {
+  const t = TOPICS[run.i], n = run.list.length, s = run.score;
+  saveBest(t.id, s, n);
+  const msg = s === n ? "Tuyệt vời! Em trả lời đúng tất cả." : s >= n * 0.7 ? "Giỏi lắm! Xem lại vài câu để nhớ chắc hơn nhé." : "Cố gắng lên! Đọc lại phần cần nhớ rồi thử lại nhé.";
+  app.innerHTML = `
+    <section class="panel" style="border-top:8px solid ${t.c}">
+      <span class="eyebrow">${t.name}</span>
+      <div class="score">${s}/${n}</div>
+      <p>${msg}</p>
+      ${run.wrong.length ? `<h3>Các câu cần xem lại</h3><div class="review">${run.wrong.map(w => `
+        <div class="item"><b>${w.q}</b><span>Đáp án đúng: <b>${w.right}</b></span><span>${w.e}</span></div>`).join("")}</div>` : ""}
+      <div class="row">
+        ${run.wrong.length ? `<button class="btn" id="retryWrong">Làm lại các câu sai</button>` : ""}
+        <button class="btn alt" id="again">Làm lại cả bài</button>
+        <button class="btn alt" id="other">Chọn chủ đề khác</button>
+      </div>
+    </section>`;
+  const rw = document.getElementById("retryWrong");
+  if (rw) rw.onclick = () => { const qs = TOPICS[run.i].qs.filter(q => run.wrong.some(w => w.q === q.q)); start(run.i, qs); };
+  document.getElementById("again").onclick = () => start(run.i, TOPICS[run.i].qs);
+  document.getElementById("other").onclick = home;
+  window.scrollTo(0, 0);
+}
+
+home();
+</script>
+
+</body></html>
